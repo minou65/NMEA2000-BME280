@@ -387,6 +387,7 @@ FodyWeavers.xsd
 !.vscode/launch.json
 !.vscode/extensions.json
 *.code-workspace
+.vscode/
 
 # Local History for Visual Studio Code
 .history/
@@ -424,3 +425,7 @@ coredump.*
 *.map
 *.bin
 *.hex
+
+# Windows thumbnail cache files
+[Tt]humbs.[Dd][Bb]
+[Tt]humbs.[Dd][Pp]
