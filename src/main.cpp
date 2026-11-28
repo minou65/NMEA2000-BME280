@@ -6,7 +6,7 @@
 
 #include "Config.h"
 #include "common.h"
-#include "webhandling.h"
+#include "handleWeb.h"
 
 #include <Adafruit_Sensor.h>
 #include <Adafruit_BME280.h>
@@ -205,7 +205,7 @@ void setup() {
     LOG_INFO_AT(1, "Reboot count: %d", RebootManager::getRebootCount());
     LOG_INFO_AT(1, "Last reboot reason: %s", RebootManager::getLastRebootReasonText().c_str());
 
-    wifiInit();
+    setupWeb();
     LOG_OK("WiFi initialized");
 
     LOG_INFO_AT(1, "Using N2K addresses: %u (Temp), %u (Pressure), %u (Humidity)",
@@ -465,7 +465,7 @@ void SendN2KDewPointTemperature(double Temperatur_, double Humidity_, uint8_t in
 }
 
 void loop() {
-    wifiLoop();
+    loopWeb();
     SendN2kTemperature(gN2KInstance);
     SendN2kHumidity(gN2KInstance + 1);
     SendN2kPressure(gN2KInstance + 2);
@@ -475,8 +475,6 @@ void loop() {
 
     NMEA2000.ParseMessages();
     CheckN2kSourceAddressChange();
-
-    gParamsChanged = false;
 
     // Dummy to empty input buffer to avoid board to stuck with e.g. NMEA Reader
     if (Serial.available()) {

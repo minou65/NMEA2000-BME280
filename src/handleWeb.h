@@ -1,7 +1,7 @@
-// webhandling.h
+// handleWeb.h
 
-#ifndef _WEBHANDLING_h
-#define _WEBHANDLING_h
+#ifndef _HANDLEWEB_h
+#define _HANDLEWEB_h
 
 #if defined(ARDUINO) && ARDUINO >= 100
 #include "arduino.h"
@@ -53,10 +53,9 @@ static char HumiditySourceNames[][STRING_LEN] = {
 // -- Initial password to connect to the Thing, when it creates an own Access Point.
 const char wifiInitialApPassword[] = "123456789";
 
-extern void wifiInit();
-extern void wifiLoop();
+extern void setupWeb();
+extern void loopWeb();
 
-static WiFiClient wifiClient;
 extern AsyncIotWebConf iotWebConf;
 
 class NMEAConfig : public iotwebconf::ParameterGroup {

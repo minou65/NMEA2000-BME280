@@ -40,7 +40,4 @@ extern double gheatIndex;
 
 extern char Version[];
 
-extern bool gParamsChanged;
-extern bool gSaveParams;
-
 #endif

@@ -5,7 +5,7 @@
 
 #include "Config.h"
 #include "common.h"
-#include "webhandling.h"
+#include "handleWeb.h"
 #include "favicon.h"
 #include <neotimer.h>
 
@@ -42,8 +42,6 @@ void convertParams();
 void configSaved();
 void wifiConnected();
 
-bool gParamsChanged = true;
-bool gSaveParams = false;
 uint8_t APModeOfflineTime = 0;
 
 DNSServer dnsServer;
@@ -96,7 +94,7 @@ char APModeOfflineValue[STRING_LEN];
 iotwebconf::NumberParameter APModeOfflineParam = iotwebconf::NumberParameter("AP offline mode after (minutes)", "APModeOffline", APModeOfflineValue, NUMBER_LEN, "0", "0..30", "min='0' max='30', step='1'");
 
 
-void wifiInit() {
+void setupWeb() {
     iotWebConf.setStatusPin(STATUS_PIN, ON_LEVEL);
     iotWebConf.setConfigPin(CONFIG_PIN);
     iotWebConf.setHtmlFormatProvider(&customHtmlFormatProvider);
@@ -162,29 +160,13 @@ void wifiInit() {
         handleWebCommand(command_);
         });
 
-    server.onNotFound([](AsyncWebServerRequest* request) {
-        AsyncWebRequestWrapper asyncWebRequestWrapper(request);
-        iotWebConf.handleNotFound(&asyncWebRequestWrapper);
-        }
-    );    
-
     if (APModeOfflineTime > 0) {
         APModeTimer.start(APModeOfflineTime * 60 * 1000);
     }
 }
 
-void wifiLoop() {
+void loopWeb() {
     iotWebConf.doLoop();
-
-    if (gSaveParams) {
-        Config.SetSource(gN2KSource[DeviceTemperature]);
-        Config.SetSourceHumidity(gN2KSource[DeviceHumidity]);
-        Config.SetSourcePressure(gN2KSource[DevicePressure]);
-
-        iotWebConf.saveConfig();
-        gSaveParams = false;
-        LOG_OK("Config saved");
-    }
 
     if (APModeTimer.done()) {
         LOG_INFO("AP mode offline time reached");
@@ -328,7 +310,6 @@ void convertParams() {
 
 void configSaved() {
     convertParams();
-    gParamsChanged = true;
 }
 
 void handleWebCommand(const String& command) {
